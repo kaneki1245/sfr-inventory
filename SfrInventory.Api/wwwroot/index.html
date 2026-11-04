@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFR İnventar Sistemi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <h2>SFR Inven</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" onclick="showSection('dashboard-sec')"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+                <li onclick="showSection('products-sec')"><i class="fa-solid fa-tags"></i> Məhsullar</li>
+                <li onclick="showSection('categories-sec')"><i class="fa-solid fa-folder-tree"></i> Kateqoriyalar</li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header>
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-profile">
+                    <span>Admin</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard -->
+                <section id="dashboard-sec" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card glass">
+                            <i class="fa-solid fa-box"></i>
+                            <div>
+                                <h3>Ümumi Məhsul</h3>
+                                <p id="total-products">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <div>
+                                <h3>Kateqoriyalar</h3>
+                                <p id="total-categories">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass">
+                            <i class="fa-solid fa-warehouse"></i>
+                            <div>
+                                <h3>Stokdakı Hissələr</h3>
+                                <p id="total-stock">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products -->
+                <section id="products-sec" class="content-section">
+                    <div class="section-header">
+                        <h2>Məhsulların Siyahısı</h2>
+                        <button class="btn-primary" onclick="showModal('product-modal')"><i class="fa-solid fa-plus"></i> Yeni Məhsul</button>
+                    </div>
+                    <div class="glass table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SKU</th>
+                                    <th>Ad</th>
+                                    <th>Kateqoriya</th>
+                                    <th>Qiymət</th>
+                                    <th>Stok</th>
+                                    <th>Əməliyyat</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Categories -->
+                <section id="categories-sec" class="content-section">
+                    <div class="section-header">
+                        <h2>Kateqoriyalar</h2>
+                    </div>
+                    <div class="glass table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ad</th>
+                                    <th>Açıqlama</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categories-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content glass">
+            <h3>Yeni Məhsul Əlavə Et</h3>
+            <div class="form-group">
+                <label>Məhsulun Adı</label>
+                <input type="text" id="p-name" placeholder="Məs: iPhone 15">
+            </div>
+            <div class="form-group">
+                <label>SKU (Kod)</label>
+                <input type="text" id="p-sku" placeholder="Məs: IP15-BLK">
+            </div>
+            <div class="form-group">
+                <label>Kateqoriya</label>
+                <select id="p-category"></select>
+            </div>
+            <div class="row">
+                <div class="form-group">
+                    <label>Qiymət (AZN)</label>
+                    <input type="number" id="p-price" value="0">
+                </div>
+                <div class="form-group">
+                    <label>İlkin Stok</label>
+                    <input type="number" id="p-stock" value="0">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-outline" onclick="closeModal('product-modal')">Ləğv Et</button>
+                <button class="btn-primary" onclick="saveProduct()">Yadda Saxla</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

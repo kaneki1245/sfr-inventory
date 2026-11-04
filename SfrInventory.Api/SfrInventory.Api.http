@@ -1,0 +1,6 @@
+@SfrInventory.Api_HostAddress = http://localhost:5215
+
+GET {{SfrInventory.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
